@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>iPad 随手写 · 日语假名与 N3~N5 词库手写听写</title>
+  <style>
+    /* ==========================================================================
+       1. 配色与设计变量（深板岩蓝 / 钢笔蓝黑墨水 + iPad Pro OLED 深色模式）
+       ========================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --surface-hover: #e2e8f0;
+      --primary: #243b53;
+      --primary-mid: #334e68;
+      --primary-accent: #486581;
+      --text: #102a43;
+      --text-secondary: #486581;
+      --text-muted: #829ab1;
+      --border: #d9e2ec;
+      --border-strong: #bcccdc;
+
+      --success: #1b7a58;
+      --success-bg: #ebf8f3;
+      --success-border: #9ae0c7;
+
+      --error: #b83232;
+      --error-bg: #fef2f2;
+      --error-border: #f5bcbc;
+
+      --warn: #975a16;
+      --warn-bg: #fefcbf;
+      --warn-border: #f6e05e;
+
+      --badge-hira-bg: #e6eff8;
+      --badge-hira-text: #243b53;
+      --badge-kata-bg: #ede9f8;
+      --badge-kata-text: #44337a;
+      --badge-mix-bg: #e6f4f1;
+      --badge-mix-text: #234e52;
+
+      --grid-line: rgba(51, 78, 104, 0.16);
+      --grid-diag: rgba(51, 78, 104, 0.08);
+      --shadow-sm: 0 2px 8px rgba(16, 42, 67, 0.05);
+      --shadow-md: 0 8px 24px rgba(16, 42, 67, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #121921;
+      --surface-alt: #1a2430;
+      --surface-hover: #243242;
+      --primary: #d9e2ec;
+      --primary-mid: #486581;
+      --primary-accent: #627d98;
+      --text: #f0f4f8;
+      --text-secondary: #9fb3c8;
+      --text-muted: #627d98;
+      --border: #243242;
+      --border-strong: #334e68;
+
+      --success: #48bb78;
+      --success-bg: rgba(27, 122, 88, 0.22);
+      --success-border: rgba(72, 187, 120, 0.45);
+
+      --error: #fc8181;
+      --error-bg: rgba(184, 50, 50, 0.22);
+      --error-border: rgba(252, 129, 129, 0.45);
+
+      --warn: #f6e05e;
+      --warn-bg: rgba(151, 90, 22, 0.25);
+      --warn-border: rgba(246, 224, 94, 0.4);
+
+      --badge-hira-bg: rgba(98, 125, 152, 0.25);
+      --badge-hira-text: #bcccdc;
+      --badge-kata-bg: rgba(159, 122, 234, 0.22);
+      --badge-kata-text: #d6bcfa;
+      --badge-mix-bg: rgba(56, 178, 172, 0.22);
+      --badge-mix-text: #81e6d9;
+
+      --grid-line: rgba(159, 179, 200, 0.16);
+      --grid-diag: rgba(159, 179, 200, 0.08);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==========================================================================
+       2. 基础样式与布局
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       3. 顶部栏与统计
+       ========================================================================== */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #243b53, #486581);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .stats-bar strong {
+      color: var(--text);
+      font-weight: 700;
+      margin-left: 3px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn.accent {
+      background: #243b53;
+      color: #ffffff;
+      border-color: #243b53;
+    }
+
+    [data-theme="dark"] .icon-btn.accent {
+      background: #334e68;
+      border-color: #486581;
+    }
+
+    /* ==========================================================================
+       4. 词库管理面板（可折叠）
+       ========================================================================== */
+    .deck-drawer {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-md);
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .deck-drawer.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .deck-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .deck-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .deck-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 99px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .deck-pill strong {
+      color: var(--text);
+    }
+
+    .deck-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .file-input-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .file-input-label:hover {
+      background: var(--surface-hover);
+    }
+
+    .deck-msg {
+      font-size: 13px;
+      color: var(--text-secondary);
+      min-height: 20px;
+    }
+
+    .deck-msg.ok { color: var(--success); font-weight: 600; }
+    .deck-msg.err { color: var(--error); font-weight: 600; }
+
+    /* ==========================================================================
+       5. 6 模式切换标签
+       ========================================================================== */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 11px 6px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: #243b53;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(36, 59, 83, 0.25);
+    }
+
+    [data-theme="dark"] .tab-btn.active {
+      background: #334e68;
+      color: #ffffff;
+    }
+
+    .tab-badge {
+      background: var(--error);
+      color: #fff;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      font-weight: 700;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       6. 设置控制栏
+       ========================================================================== */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .control-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid transparent;
+    }
+
+    .control-chip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .control-chip input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #243b53;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    [data-theme="dark"] .control-chip input[type="checkbox"] {
+      accent-color: #627d98;
+    }
+
+    .select-box {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       7. 进度条
+       ========================================================================== */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #334e68, #1b7a58);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* ==========================================================================
+       8. 主练习卡片
+       ========================================================================== */
+    .practice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .prompt-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .script-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .script-badge.hiragana { background: var(--badge-hira-bg); color: var(--badge-hira-text); }
+    .script-badge.katakana { background: var(--badge-kata-bg); color: var(--badge-kata-text); }
+    .script-badge.mixed { background: var(--badge-mix-bg); color: var(--badge-mix-text); }
+
+    .pos-badge {
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .audio-btn {
+      background: #334e68;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .audio-btn:hover { background: #486581; }
+    .audio-btn:active { transform: scale(0.97); }
+
+    /* 题目提示区 */
+    .prompt-display {
+      text-align: center;
+      padding: 16px 14px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-md);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .kanji-prompt {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 2px;
+      line-height: 1.25;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+
+    .meaning-prompt {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .romaji-text {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--primary-accent);
+      font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
+    }
+
+    .romaji-text.large {
+      font-size: 42px;
+      color: var(--text);
+    }
+
+    .dictation-mask {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dictation-mask:hover {
+      color: var(--text);
+      border-color: var(--primary-accent);
+    }
+
+    /* ==========================================================================
+       9. Apple Pencil 随手写超大米字格输入框
+       ========================================================================== */
+    .scribble-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .scribble-input {
+      width: 100%;
+      min-height: 136px;
+      height: 152px;
+      padding: 14px 20px;
+      font-size: 3.4rem;
+      font-weight: 500;
+      text-align: center;
+      letter-spacing: 5px;
+      color: var(--text);
+      background-color: var(--surface);
+      /* 淡雅米字格参考线 */
+      background-image:
+        linear-gradient(to right, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(135deg, transparent calc(50% - 0.5px), var(--grid-diag) calc(50% - 0.5px), var(--grid-diag) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(45deg, transparent calc(50% - 0.5px), var(--grid-diag) calc(50% - 0.5px), var(--grid-diag) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      outline: none;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .scribble-input::placeholder {
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .scribble-input:focus {
+      border-style: solid;
+      border-color: var(--primary-accent);
+      box-shadow: 0 0 0 4px rgba(72, 101, 129, 0.16);
+    }
+
+    .scribble-input.state-correct {
+      border-style: solid;
+      border-color: var(--success);
+      background-color: var(--success-bg);
+      box-shadow: 0 0 0 4px rgba(27, 122, 88, 0.15);
+    }
+
+    .scribble-input.state-wrong {
+      border-style: solid;
+      border-color: var(--error);
+      background-color: var(--error-bg);
+      box-shadow: 0 0 0 4px rgba(184, 50, 50, 0.15);
+    }
+
+    /* 识别成汉字时的温和提示条 */
+    .kanji-warn-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .kanji-warn-banner.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .kanji-pass-btn {
+      background: var(--success);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       10. 判定结果与并排字形对比
+       ========================================================================== */
+    .feedback-box {
+      display: none;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .feedback-box.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .feedback-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .compare-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .compare-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .compare-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+      letter-spacing: 2px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-all;
+    }
+
+    .compare-value.standard { color: var(--success); }
+    .compare-value.recognized { color: var(--error); }
+
+    .feedback-detail {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       11. 底部大按钮
+       ========================================================================== */
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 15px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary { background: #243b53; color: #ffffff; }
+    .btn-primary:hover { background: #334e68; }
+    [data-theme="dark"] .btn-primary { background: #334e68; }
+    [data-theme="dark"] .btn-primary:hover { background: #486581; }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); }
+
+    .btn-next { background: #1b7a58; color: #ffffff; }
+    .btn-next:hover { background: #156246; }
+
+    .btn-danger {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    /* ==========================================================================
+       12. 错题本视图
+       ========================================================================== */
+    .mistakes-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mistakes-panel.show { display: flex; }
+
+    .mistakes-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mistakes-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .mistake-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mistake-kana {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .mistake-info {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .mistake-count {
+      display: inline-block;
+      background: var(--error-bg);
+      color: var(--error);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+      grid-column: 1 / -1;
+    }
+
+    /* ==========================================================================
+       13. 单组结算弹窗
+       ========================================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 15, 20, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .modal-stat-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+
+    .modal-stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal-stat-lbl {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs { grid-template-columns: repeat(3, 1fr); }
+      .action-row { grid-template-columns: repeat(2, 1fr); }
+      .scribble-input { font-size: 2.6rem; min-height: 120px; height: 132px; }
+      .kanji-prompt { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 顶部栏 -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">あ</div>
+        <div>
+          <h1 class="brand-title">iPad 随手写 · 日语假名与 N3~N5 词库</h1>
+          <p class="brand-sub">Apple Pencil 随手写听写 · 支持 Qwerty Learner JSON 词库离线缓存</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="stats-bar">
+          <span>连对<strong id="statStreak">0</strong></span>
+          <span>正确率<strong id="statAccuracy">--</strong></span>
+          <span>错题<strong id="statMistakes">0</strong></span>
+        </div>
+        <button class="icon-btn accent" id="deckDrawerBtn" type="button">📚 词库管理</button>
+        <button class="icon-btn" id="themeToggleBtn" type="button">🌙 深色</button>
+      </div>
+    </header>
+
+    <!-- 词库管理抽屉 -->
+    <section class="deck-drawer" id="deckDrawer">
+      <div class="deck-status-row">
+        <strong style="font-size:15px;">词库同步与本地导入</strong>
+        <div class="deck-counts">
+          <span class="deck-pill">N4~N5：<strong id="countN4N5">0 词</strong> <span id="srcN4N5"></span></span>
+          <span class="deck-pill">N3：<strong id="countN3">0 词</strong> <span id="srcN3"></span></span>
+          <span class="deck-pill">合并：<strong id="countAll">0 词</strong></span>
+        </div>
+      </div>
+      <div class="deck-actions-row">
+        <button class="btn btn-primary" id="syncGithubBtn" type="button" style="padding:10px 16px;font-size:14px;">
+          ☁️ 一键联网拉取并缓存 N4~N5 / N3 词库
+        </button>
+        <label class="file-input-label">
+          📂 导入本地 JSON（支持多选）
+          <input type="file" id="jsonFileInput" accept=".json" multiple style="display:none;">
+        </label>
+        <button class="icon-btn" id="closeDrawerBtn" type="button" style="margin-left:auto;">收起 ▴</button>
+      </div>
+      <div class="deck-msg" id="deckMsg">提示：支持直接导入 Jap_High-Frequency_N4N5.json / Jap_High-Frequency_N3.json，自动识别级别并缓存到本地离线使用。</div>
+    </section>
+
+    <!-- 6 种模式切换 -->
+    <nav class="mode-tabs" role="tablist">
+      <button class="tab-btn active" data-mode="hiragana" type="button">平假名</button>
+      <button class="tab-btn" data-mode="katakana" type="button">片假名</button>
+      <button class="tab-btn" data-mode="n4n5" type="button">N4~N5</button>
+      <button class="tab-btn" data-mode="n3" type="button">N3 词库</button>
+      <button class="tab-btn" data-mode="n3n5" type="button">N3~N5 合并</button>
+      <button class="tab-btn" data-mode="mistakes" type="button">
+        错题本 <span class="tab-badge" id="mistakeTabBadge">0</span>
+      </button>
+    </nav>
+
+    <!-- 设置与筛选栏 -->
+    <section class="controls-panel" id="controlsPanel">
+      <label class="control-chip" id="dakuonChip">
+        <input type="checkbox" id="toggleDakuon"> 浊音/半浊音
+      </label>
+
+      <select class="select-box" id="batchSizeSelect" title="单组题量" style="display:none;">
+        <option value="20">每组 20 词</option>
+        <option value="50" selected>每组 50 词</option>
+        <option value="100">每组 100 词</option>
+        <option value="0">全部词库</option>
+      </select>
+
+      <select class="select-box" id="scriptFilterSelect" title="假名类型筛选" style="display:none;">
+        <option value="all">全部假名</option>
+        <option value="平假名">仅平假名</option>
+        <option value="片假名">仅片假名外来语</option>
+      </select>
+
+      <button class="icon-btn" id="reshuffleBtn" type="button" style="padding:6px 11px;font-size:13px;">
+        🔀 重新抽题
+      </button>
+
+      <label class="control-chip">
+        <input type="checkbox" id="toggleRomaji"> 显示罗马音
+      </label>
+
+      <label class="control-chip" id="kanjiChip" style="display:none;">
+        <input type="checkbox" id="toggleKanji"> 显示汉字提示
+      </label>
+
+      <label class="control-chip">
+        <input type="checkbox" id="toggleAutoSpeak"> 切题自动朗读
+      </label>
+
+      <div class="speed-group" title="朗读语速">
+        <button class="speed-btn" data-speed="0.7" type="button">0.7x 慢速</button>
+        <button class="speed-btn active" data-speed="1.0" type="button">1.0x 正常</button>
+      </div>
+    </section>
+
+    <!-- 本组进度条 -->
+    <div class="progress-wrap" id="progressWrap">
+      <span id="progressText">1 / 46</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span id="deckNameLabel">平假名五十音</span>
+    </div>
+
+    <!-- 主练习卡片 -->
+    <main class="practice-card" id="practiceCard">
+      <div class="prompt-header">
+        <div class="prompt-tags">
+          <span class="script-badge hiragana" id="scriptBadge">平假名</span>
+          <span class="pos-badge" id="pitchPosBadge" style="display:none;"></span>
+        </div>
+        <button class="audio-btn" id="speakBtn" type="button">🔊 朗读发音</button>
+      </div>
+
+      <!-- 题目提示展示区 -->
+      <div class="prompt-display">
+        <div class="kanji-prompt" id="kanjiPrompt" style="display:none;"></div>
+        <div class="meaning-prompt" id="meaningPrompt" style="display:none;"></div>
+        <div class="romaji-text" id="romajiText">a</div>
+        <button class="dictation-mask" id="peekBtn" type="button" style="display:none;">
+          👂 隐藏罗马音 · 点按临时偷看
+        </button>
+      </div>
+
+      <!-- 超大米字格随手写输入框 -->
+      <div class="scribble-wrapper">
+        <input
+          type="text"
+          id="scribbleInput"
+          class="scribble-input"
+          lang="ja"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="done"
+          placeholder="在此用 Apple Pencil 直接手写假名..."
+        >
+      </div>
+
+      <!-- 识别为汉字时的温和提示 -->
+      <div class="kanji-warn-banner" id="kanjiWarnBanner">
+        <span id="kanjiWarnText">识别成了汉字，请直接写假名</span>
+        <button class="kanji-pass-btn" id="kanjiForcePassBtn" type="button">点此直接判对</button>
+      </div>
+
+      <!-- 判定结果与并排字形对比区 -->
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-title">
+          <span id="feedbackTitleText"></span>
+          <span id="feedbackSubText" style="font-size:13px;font-weight:500;"></span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-cell">
+            <div class="compare-label">系统识别结果</div>
+            <div class="compare-value recognized" id="recognizedValue">--</div>
+          </div>
+          <div class="compare-cell">
+            <div class="compare-label">标准答案假名</div>
+            <div class="compare-value standard" id="standardValue">--</div>
+          </div>
+        </div>
+        <div class="feedback-detail" id="feedbackDetail"></div>
+      </div>
+
+      <!-- 底部操作按钮 -->
+      <div class="action-row">
+        <button class="btn btn-primary" id="checkBtn" type="button">✓ 检查答案</button>
+        <button class="btn btn-secondary" id="clearBtn" type="button">⌫ 清空重写</button>
+        <button class="btn btn-secondary" id="skipBtn" type="button">👁 查看/跳过</button>
+        <button class="btn btn-next" id="nextBtn" type="button">下一题 →</button>
+      </div>
+    </main>
+
+    <!-- 错题本管理面板 -->
+    <section class="mistakes-panel" id="mistakesPanel">
+      <div class="mistakes-header">
+        <div>
+          <strong style="font-size:16px;">错题本管理</strong>
+          <span id="mistakesSummary" style="font-size:13px;color:var(--text-secondary);margin-left:8px;">共 0 题</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="startMistakePracticeBtn" type="button" style="padding:10px 16px;font-size:14px;">
+            ▶ 开始只练错题
+          </button>
+          <button class="btn btn-danger" id="clearMistakesBtn" type="button" style="padding:10px 16px;font-size:14px;">
+            清空错题本
+          </button>
+        </div>
+      </div>
+      <div class="mistakes-list" id="mistakesList"></div>
+    </section>
+  </div>
+
+  <!-- 单组完成结算弹窗 -->
+  <div class="modal-overlay" id="summaryModal">
+    <div class="modal-card">
+      <div style="font-size:38px;">🎉</div>
+      <h2 style="margin:0;font-size:20px;">本组听写完成！</h2>
+      <div class="modal-stats">
+        <div class="modal-stat-box">
+          <div class="modal-stat-val" id="sumTotal">0</div>
+          <div class="modal-stat-lbl">本组题数</div>
+        </div>
+        <div class="modal-stat-box">
+          <div class="modal-stat-val" id="sumAcc" style="color:var(--success);">0%</div>
+          <div class="modal-stat-lbl">一次通过率</div>
+        </div>
+        <div class="modal-stat-box">
+          <div class="modal-stat-val" id="sumWrong" style="color:var(--error);">0</div>
+          <div class="modal-stat-lbl">本组错题</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+        <button class="btn btn-primary" id="modalRestartBtn" type="button">🔀 再刷一组</button>
+        <button class="btn btn-danger" id="modalPracticeWrongBtn" type="button">📝 只刷本组错题</button>
+        <button class="btn btn-secondary" id="modalCloseBtn" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. 五十音基础数据 + 内置 N4N5 / N3 离线示例词库（首次断网兜底）
+       ========================================================================== */
+    const HIRAGANA_SEION = [
+      ['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],
+      ['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],
+      ['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],
+      ['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],
+      ['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],
+      ['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],
+      ['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],
+      ['や','ya'],['ゆ','yu'],['よ','yo'],
+      ['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],
+      ['わ','wa'],['を','wo'],['ん','n']
+    ].map(([k, r]) => ({
+      id: `hira:${k}`, targets: [k], primaryKana: k, kanji: '', romaji: r,
+      pitch: '', pos: '平假名', meaning: '', script: '平假名', category: 'hiragana'
+    }));
+
+    const HIRAGANA_DAKUON = [
+      ['が','ga'],['ぎ','gi'],['ぐ','gu'],['げ','ge'],['ご','go'],
+      ['ざ','za'],['じ','ji'],['ず','zu'],['ぜ','ze'],['ぞ','zo'],
+      ['だ','da'],['ぢ','ji (di)'],['づ','zu (du)'],['で','de'],['ど','do'],
+      ['ば','ba'],['び','bi'],['ぶ','bu'],['べ','be'],['ぼ','bo'],
+      ['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po']
+    ].map(([k, r]) => ({
+      id: `hira:${k}`, targets: [k], primaryKana: k, kanji: '', romaji: r,
+      pitch: '', pos: '平假名·浊/半浊', meaning: '', script: '平假名', category: 'hiragana'
+    }));
+
+    const KATAKANA_SEION = [
+      ['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o'],
+      ['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko'],
+      ['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so'],
+      ['タ','ta'],['チ','chi'],['ツ','tsu'],['テ','te'],['ト','to'],
+      ['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no'],
+      ['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho'],
+      ['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo'],
+      ['ヤ','ya'],['ユ','yu'],['ヨ','yo'],
+      ['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro'],
+      ['ワ','wa'],['ヲ','wo'],['ン','n']
+    ].map(([k, r]) => ({
+      id: `kata:${k}`, targets: [k], primaryKana: k, kanji: '', romaji: r,
+      pitch: '', pos: '片假名', meaning: '', script: '片假名', category: 'katakana'
+    }));
+
+    const KATAKANA_DAKUON = [
+      ['ガ','ga'],['ギ','gi'],['グ','gu'],['ゲ','ge'],['ゴ','go'],
+      ['ザ','za'],['ジ','ji'],['ズ','zu'],['ゼ','ze'],['ゾ','zo'],
+      ['ダ','da'],['ヂ','ji (di)'],['ヅ','zu (du)'],['デ','de'],['ド','do'],
+      ['バ','ba'],['ビ','bi'],['ブ','bu'],['ベ','be'],['ボ','bo'],
+      ['パ','pa'],['ピ','pi'],['プ','pu'],['ペ','pe'],['ポ','po']
+    ].map(([k, r]) => ({
+      id: `kata:${k}`, targets: [k], primaryKana: k, kanji: '', romaji: r,
+      pitch: '', pos: '片假名·浊/半浊', meaning: '', script: '片假名', category: 'katakana'
+    }));
+
+    // 精简内置 N4~N5 示例（30 词，断网未缓存时兜底）
+    const STARTER_N4N5_RAW = [
+      { name: "aisukuri-mu", trans: ["⑤ 名  冰激凌"], notation: "アイスクリーム" },
+      { name: "igai", trans: ["⓪ 名·ナ形  意外；意想不到的"], notation: "意外(いがい)" },
+      { name: "nagai", trans: ["② イ形  长的；久远的"], notation: "長(なが)い" },
+      { name: "himawari", trans: ["② 名  向日葵"], notation: "ひまわり" },
+      { name: "tokubetsu", trans: ["⓪ 副·ナ形  特别，格外"], notation: "特別(とくべつ)" },
+      { name: "byouki", trans: ["⓪ 名  疾病；毛病，缺点"], notation: "病気(びょうき)" },
+      { name: "me-ru", trans: ["① 名  邮件"], notation: "メール" },
+      { name: "tanoshii", trans: ["③ イ形  高兴的，快乐的"], notation: "楽(たの)しい" },
+      { name: "repo-to", trans: ["② 名·他动3  报告；报道"], notation: "レポート" },
+      { name: "benkyou", trans: ["⓪ 名·自他动3  学习"], notation: "勉強(べんきょう)" },
+      { name: "fun'iki", trans: ["③ 名  气氛，氛围"], notation: "雰囲気(ふんいき)" },
+      { name: "suka-to", trans: ["② 名  裙子"], notation: "スカート" },
+      { name: "ryuugaku", trans: ["⓪ 名·自动3  留学"], notation: "留学(りゅうがく)" },
+      { name: "isogashii", trans: ["④ イ形  忙碌的"], notation: "忙(いそが)しい" },
+      { name: "bangohan", trans: ["③ 名  晚饭"], notation: "晩(ばん)ご飯(はん)" },
+      { name: "atarashii", trans: ["④ イ形  新的；新鲜的"], notation: "新(あたら)しい" },
+      { name: "byouin", trans: ["⓪ 名  医院"], notation: "病院(びょういん)" },
+      { name: "ryouri", trans: ["① 名·他动3  菜肴；做菜"], notation: "料理(りょうり)" },
+      { name: "reizouko", trans: ["③ 名  冰箱"], notation: "冷蔵庫(れいぞうこ)" },
+      { name: "erebe-ta-", trans: ["③ 名  升降电梯，直梯"], notation: "エレベーター" },
+      { name: "inta-netto", trans: ["⑤ 名  因特网"], notation: "インターネット" },
+      { name: "ii/yoi", trans: ["① イ形  好的"], notation: "良(いい/よ)い" },
+      { name: "reji/rejisuta-", trans: ["① 名  收款台；收银员"], notation: "レジ/レジスター" },
+      { name: "ikisaki/yukisaki", trans: ["⓪ 名  目的地"], notation: "行先(いきさき/ゆきさき)" },
+      { name: "shichi/nana", trans: ["① 数  七"], notation: "七（しち/なな）②/" },
+      { name: "shi/yon", trans: ["① 数  四"], notation: "四(し/よん)" },
+      { name: "toshokan", trans: ["② 名  图书馆"], notation: "図書館(としょかん)" },
+      { name: "shinkansen", trans: ["③ 名  新干线"], notation: "新幹線(しんかんせん)" },
+      { name: "supo-tsu", trans: ["② 名  运动"], notation: "スポーツ" },
+      { name: "ko-hi-", trans: ["③ 名  咖啡"], notation: "コーヒー" }
+    ];
+
+    // 精简内置 N3 示例（20 词，断网未缓存时兜底）
+    const STARTER_N3_RAW = [
+      { name: "akachan", trans: ["① 名  婴儿"], notation: "赤(あか)ちゃん" },
+      { name: "houmon", trans: ["⓪ 名·他动3  访问，拜访"], notation: "訪問(ほうもん)" },
+      { name: "wataridori", trans: ["③ 名  候鸟"], notation: "渡(わたりど)り鳥()" },
+      { name: "ikisaki/yukisaki", trans: ["⓪ 名  目的地"], notation: "行(いきさき/ゆきさ)き先()" },
+      { name: "tsutsumigami", trans: ["③ 名  包装纸"], notation: "包(つつみが)み紙()" },
+      { name: "betsubetsu", trans: ["⓪ 名·ナ形  分别，各自"], notation: "別(べつ)々" },
+      { name: "doushi", trans: [" 接尾  ……同伴，……伙伴"], notation: "～どうし(どうし)" },
+      { name: "~dukai", trans: [" 接尾  ……用；……用法"], notation: "～遣(づか)い/～使(づか)い" },
+      { name: "souzoushii", trans: ["⑤ イ形  吵闹的"], notation: "騒々しい(そうぞうしい)" },
+      { name: "kankyou", trans: ["⓪ 名  环境"], notation: "環境(かんきょう)" },
+      { name: "keiken", trans: ["⓪ 名·他动3  经验；体验"], notation: "経験(けいけん)" },
+      { name: "sankakukei/sankakkei", trans: ["③ 名  三角形"], notation: "三角形(さんかくけい/さんかっけい)" },
+      { name: "shougakukin", trans: ["⓪ 名  奖学金"], notation: "奨学金(しょうがくきん)" },
+      { name: "komyunike-shon", trans: ["④ 名  交流，沟通"], notation: "コミュニケーション" },
+      { name: "kurejittoka-do", trans: ["⑥ 名  信用卡"], notation: "クレジットカード" },
+      { name: "maniau", trans: ["③ 自动1  赶得上，来得及"], notation: "間(ま)に合(あ)う" },
+      { name: "nattoku", trans: ["⓪ 名·他动3  理解；同意，信服"], notation: "納得(なっとく)" },
+      { name: "shinchou", trans: ["⓪ 名·ナ形  慎重，谨慎"], notation: "慎重(しんちょう)" },
+      { name: "mottainai", trans: ["⑤ イ形  可惜的，浪费的"], notation: "勿体無(もったいな)い" },
+      { name: "kodukai", trans: ["① 名  零花钱，零用钱"], notation: "小遣(こづか)い" }
+    ];
+
+    /* ==========================================================================
+       2. 核心解析器：兼容 Qwerty Learner JSON（处理所有振假名与特殊写法）
+       ========================================================================== */
+    function isPureKana(str) {
+      return /^[\u3040-\u309F\u30A0-\u30FFー]+$/.test(str);
+    }
+
+    function classifyScript(kana) {
+      const hasHira = /[\u3040-\u309F]/.test(kana);
+      const hasKata = /[\u30A0-\u30FF]/.test(kana);
+      if (hasHira && !hasKata) return '平假名';
+      if (hasKata && !hasHira) return '片假名';
+      return '混合';
+    }
+
+    // 按顶层 '/' 分割（不切分括号内的 '/'）
+    function splitTopLevelSlash(str) {
+      const parts = [];
+      let cur = '';
+      let depth = 0;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === '(') depth++;
+        else if (ch === ')') depth = Math.max(0, depth - 1);
+        if (ch === '/' && depth === 0) {
+          parts.push(cur);
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur) parts.push(cur);
+      return parts;
+    }
+
+    // 解析单个分支的假名（返回所有合法假名数组）
+    function extractKanaFromBranch(branch) {
+      // 1. 移除空的汉字注音，如 鳥()、紙()、先()
+      let s = branch.replace(/[^\(\)\u3040-\u309F\u30A0-\u30FF]+\(\)/g, '');
+      // 2. 处理叠字符号 々，如 別(べつ)々 -> 別(べつ)べつ
+      s = s.replace(/\(([^()]+)\)々/g, '($1)$1');
+      // 3. 去除冗余的「假名(相同假名)」，如 どうし(どうし) -> どうし
+      s = s.replace(/([\u3040-\u309F\u30A0-\u30FFー]+)\(\1\)/g, '$1');
+
+      // 4. 分词：把「汉字+括号读音」和「纯假名送假名」拆成 token 序列
+      const tokens = [];
+      const regex = /([^\(\)\u3040-\u309F\u30A0-\u30FFー]+)\(([^()]+)\)|([\u3040-\u309F\u30A0-\u30FFー]+)/g;
+      let match;
+      while ((match = regex.exec(s)) !== null) {
+        if (match[2]) {
+          // 括号内的读音，可能包含 '/'
+          const alts = match[2].split('/').map(x => x.trim()).filter(Boolean);
+          tokens.push({ type: 'reading', alts });
+        } else if (match[3]) {
+          tokens.push({ type: 'okurigana', text: match[3] });
+        }
+      }
+
+      if (!tokens.length) {
+        const fallback = s.replace(/[()]/g, '').trim();
+        return fallback ? [fallback] : [];
+      }
+
+      // 5. 笛卡尔积展开所有读音组合，并智能去重尾部重叠送假名
+      //    例：良(いい/よ)い -> "いい"+"い" 重叠为 "いい"，"よ"+"い" 为 "よい"
+      //    例：行(いきさき/ゆきさ)き先() -> "いきさき"+"き" 重叠为 "いきさき"，"ゆきさ"+"き" 为 "ゆきさき"
+      let results = [''];
+      for (let i = 0; i < tokens.length; i++) {
+        const tk = tokens[i];
+        const nextResults = [];
+        if (tk.type === 'reading') {
+          for (const prefix of results) {
+            for (const alt of tk.alts) {
+              nextResults.push(prefix + alt);
+            }
+          }
+        } else {
+          for (const prefix of results) {
+            if (
+              i > 0 &&
+              tokens[i - 1].type === 'reading' &&
+              tokens[i - 1].alts.length > 1 &&
+              prefix.endsWith(tk.text) &&
+              prefix.length > tk.text.length
+            ) {
+              nextResults.push(prefix);
+            } else {
+              nextResults.push(prefix + tk.text);
+            }
+          }
+        }
+        results = nextResults;
+      }
+
+      return [...new Set(results.map(x => x.trim()).filter(Boolean))];
+    }
+
+    function parseTrans(transArr) {
+      const raw = (Array.isArray(transArr) && transArr[0]) ? String(transArr[0]).trim() : '';
+      let rest = raw;
+      let pitch = '';
+      const pitchMatch = rest.match(/^([⓪①②③④⑤⑥⑦⑧⑨]+)\s*/);
+      if (pitchMatch) {
+        pitch = pitchMatch[1];
+        rest = rest.slice(pitchMatch[0].length);
+      }
+      let pos = '';
+      let meaning = rest;
+      const splitMatch = rest.match(/^([^\s]+)\s{1,}(.+)$/);
+      if (splitMatch) {
+        pos = splitMatch[1].trim();
+        meaning = splitMatch[2].trim();
+      }
+      return { pitch, pos, meaning };
+    }
+
+    function parseVocabEntry(raw, deckTag) {
+      if (!raw || !raw.notation) return null;
+      let notation = String(raw.notation)
+        .replace(/（/g, '(')
+        .replace(/）/g, ')')
+        .replace(/[⓪①②③④⑤⑥⑦⑧⑨]+\/?$/g, '')
+        .replace(/[～~]/g, '')
+        .trim();
+
+      const branches = splitTopLevelSlash(notation).map(b => b.trim()).filter(Boolean);
+      const allKana = [];
+      const kanjiDisplays = [];
+
+      for (const b of branches) {
+        const extracted = extractKanaFromBranch(b);
+        allKana.push(...extracted);
+        const cleanKanji = b.replace(/\([^()]*\)/g, '').trim();
+        if (cleanKanji) kanjiDisplays.push(cleanKanji);
+      }
+
+      const targets = [...new Set(allKana)].filter(Boolean);
+      if (!targets.length) return null;
+
+      const primaryKana = targets[0];
+      const uniqueKanji = [...new Set(kanjiDisplays)].join(' / ');
+      // 如果清理后的汉字和纯假名完全一样，则不重复显示汉字提示
+      const kanji = (uniqueKanji && !isPureKana(uniqueKanji.replace(/\s*\/\s*/g, ''))) ? uniqueKanji : '';
+      const { pitch, pos, meaning } = parseTrans(raw.trans);
+      const romaji = String(raw.name || '').replace(/[～~]/g, '').trim();
+      const script = classifyScript(primaryKana);
+
+      return {
+        id: `${deckTag}:${primaryKana}:${kanji || romaji}`,
+        targets,
+        primaryKana,
+        kanji,
+        romaji,
+        pitch,
+        pos,
+        meaning,
+        script,
+        category: deckTag
+      };
+    }
+
+    function parseDeckArray(rawArr, deckTag) {
+      if (!Array.isArray(rawArr)) return [];
+      const seen = new Set();
+      const out = [];
+      for (const item of rawArr) {
+        const parsed = parseVocabEntry(item, deckTag);
+        if (parsed && !seen.has(parsed.id)) {
+          seen.add(parsed.id);
+          out.push(parsed);
+        }
+      }
+      return out;
+    }
+
+    /* ==========================================================================
+       3. 本地存储与词库状态
+       ========================================================================== */
+    const STORAGE = {
+      SETTINGS: 'ipad_scribble_settings_v2',
+      MISTAKES: 'ipad_scribble_mistakes_v2',
+      DECK_N4N5: 'ipad_scribble_deck_n4n5_v2',
+      DECK_N3: 'ipad_scribble_deck_n3_v2',
+      META: 'ipad_scribble_deck_meta_v2'
+    };
+
+    const GITHUB_URLS = {
+      n4n5: [
+        'https://raw.githubusercontent.com/Kaiyiwing/qwerty-learner/master/public/dicts/Jap_High-Frequency_N4N5.json',
+        'https://cdn.jsdelivr.net/gh/Kaiyiwing/qwerty-learner@master/public/dicts/Jap_High-Frequency_N4N5.json'
+      ],
+      n3: [
+        'https://raw.githubusercontent.com/Kaiyiwing/qwerty-learner/master/public/dicts/Jap_High-Frequency_N3.json',
+        'https://cdn.jsdelivr.net/gh/Kaiyiwing/qwerty-learner@master/public/dicts/Jap_High-Frequency_N3.json'
+      ]
+    };
+
+    const defaultSettings = {
+      darkMode: false,
+      includeDakuon: false,
+      batchSize: 50,
+      scriptFilter: 'all',
+      showRomaji: true,
+      showKanji: true,
+      autoSpeak: true,
+      speechRate: 1.0
+    };
+
+    function readLS(key, fallback) {
+      try {
+        const v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeLS(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    let settings = { ...defaultSettings, ...readLS(STORAGE.SETTINGS, {}) };
+    let mistakes = readLS(STORAGE.MISTAKES, {});
+    let deckMeta = readLS(STORAGE.META, { n4n5Source: '内置示例', n3Source: '内置示例' });
+
+    let deckN4N5 = parseDeckArray(readLS(STORAGE.DECK_N4N5, STARTER_N4N5_RAW), 'n4n5');
+    let deckN3 = parseDeckArray(readLS(STORAGE.DECK_N3, STARTER_N3_RAW), 'n3');
+
+    // 练习会话状态
+    let currentMode = 'hiragana';
+    let mistakePracticeActive = false;
+    let queue = [];
+    let currentIndex = 0;
+    let currentItem = null;
+    let itemStatus = 'idle'; // 'idle' | 'correct' | 'wrong' | 'skipped'
+    let isComposing = false;
+    let autoNextTimer = null;
+    let clearConfirmPending = false;
+
+    let session = {
+      practiced: 0,
+      firstTryCorrect: 0,
+      streak: 0,
+      wrongItems: []
+    };
+
+    /* ==========================================================================
+       4. DOM 引用
+       ========================================================================== */
+    const el = {
+      statStreak: document.getElementById('statStreak'),
+      statAccuracy: document.getElementById('statAccuracy'),
+      statMistakes: document.getElementById('statMistakes'),
+      mistakeTabBadge: document.getElementById('mistakeTabBadge'),
+      deckDrawerBtn: document.getElementById('deckDrawerBtn'),
+      deckDrawer: document.getElementById('deckDrawer'),
+      closeDrawerBtn: document.getElementById('closeDrawerBtn'),
+      themeToggleBtn: document.getElementById('themeToggleBtn'),
+
+      countN4N5: document.getElementById('countN4N5'),
+      srcN4N5: document.getElementById('srcN4N5'),
+      countN3: document.getElementById('countN3'),
+      srcN3: document.getElementById('srcN3'),
+      countAll: document.getElementById('countAll'),
+      syncGithubBtn: document.getElementById('syncGithubBtn'),
+      jsonFileInput: document.getElementById('jsonFileInput'),
+      deckMsg: document.getElementById('deckMsg'),
+
+      tabBtns: document.querySelectorAll('.tab-btn'),
+      dakuonChip: document.getElementById('dakuonChip'),
+      toggleDakuon: document.getElementById('toggleDakuon'),
+      batchSizeSelect: document.getElementById('batchSizeSelect'),
+      scriptFilterSelect: document.getElementById('scriptFilterSelect'),
+      reshuffleBtn: document.getElementById('reshuffleBtn'),
+      toggleRomaji: document.getElementById('toggleRomaji'),
+      kanjiChip: document.getElementById('kanjiChip'),
+      toggleKanji: document.getElementById('toggleKanji'),
+      toggleAutoSpeak: document.getElementById('toggleAutoSpeak'),
+      speedBtns: document.querySelectorAll('.speed-btn'),
+
+      progressWrap: document.getElementById('progressWrap'),
+      progressText: document.getElementById('progressText'),
+      progressFill: document.getElementById('progressFill'),
+      deckNameLabel: document.getElementById('deckNameLabel'),
+
+      practiceCard: document.getElementById('practiceCard'),
+      scriptBadge: document.getElementById('scriptBadge'),
+      pitchPosBadge: document.getElementById('pitchPosBadge'),
+      speakBtn: document.getElementById('speakBtn'),
+      kanjiPrompt: document.getElementById('kanjiPrompt'),
+      meaningPrompt: document.getElementById('meaningPrompt'),
+      romajiText: document.getElementById('romajiText'),
+      peekBtn: document.getElementById('peekBtn'),
+      scribbleInput: document.getElementById('scribbleInput'),
+
+      kanjiWarnBanner: document.getElementById('kanjiWarnBanner'),
+      kanjiWarnText: document.getElementById('kanjiWarnText'),
+      kanjiForcePassBtn: document.getElementById('kanjiForcePassBtn'),
+
+      feedbackBox: document.getElementById('feedbackBox'),
+      feedbackTitleText: document.getElementById('feedbackTitleText'),
+      feedbackSubText: document.getElementById('feedbackSubText'),
+      recognizedValue: document.getElementById('recognizedValue'),
+      standardValue: document.getElementById('standardValue'),
+      feedbackDetail: document.getElementById('feedbackDetail'),
+
+      checkBtn: document.getElementById('checkBtn'),
+      clearBtn: document.getElementById('clearBtn'),
+      skipBtn: document.getElementById('skipBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+
+      mistakesPanel: document.getElementById('mistakesPanel'),
+      mistakesSummary: document.getElementById('mistakesSummary'),
+      mistakesList: document.getElementById('mistakesList'),
+      startMistakePracticeBtn: document.getElementById('startMistakePracticeBtn'),
+      clearMistakesBtn: document.getElementById('clearMistakesBtn'),
+
+      summaryModal: document.getElementById('summaryModal'),
+      sumTotal: document.getElementById('sumTotal'),
+      sumAcc: document.getElementById('sumAcc'),
+      sumWrong: document.getElementById('sumWrong'),
+      modalRestartBtn: document.getElementById('modalRestartBtn'),
+      modalPracticeWrongBtn: document.getElementById('modalPracticeWrongBtn'),
+      modalCloseBtn: document.getElementById('modalCloseBtn')
+    };
+
+    /* ==========================================================================
+       5. 语音朗读（Web Speech API ja-JP）
+       ========================================================================== */
+    let jaVoice = null;
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      jaVoice =
+        voices.find(v => v.lang === 'ja-JP' && /Kyoko|O-Ren|Hattori|Siri/i.test(v.name)) ||
+        voices.find(v => v.lang === 'ja-JP') ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja')) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakKana(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ja-JP';
+        utter.rate = settings.speechRate || 1.0;
+        if (jaVoice) utter.voice = jaVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       6. 词库联网拉取（GitHub + jsDelivr 兜底）与本地多文件 JSON 导入
+       ========================================================================== */
+    function updateDeckCountsUI() {
+      el.countN4N5.textContent = `${deckN4N5.length} 词`;
+      el.srcN4N5.textContent = `(${deckMeta.n4n5Source})`;
+      el.countN3.textContent = `${deckN3.length} 词`;
+      el.srcN3.textContent = `(${deckMeta.n3Source})`;
+      el.countAll.textContent = `${deckN4N5.length + deckN3.length} 词`;
+    }
+
+    function setDeckMsg(text, type = '') {
+      el.deckMsg.textContent = text;
+      el.deckMsg.className = `deck-msg ${type}`;
+    }
+
+    async function fetchWithFallback(urls) {
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (res.ok) return await res.json();
+        } catch (e) {}
+      }
+      throw new Error('网络拉取失败');
+    }
+
+    el.syncGithubBtn.addEventListener('click', async () => {
+      el.syncGithubBtn.disabled = true;
+      el.syncGithubBtn.textContent = '⏳ 正在拉取 N4~N5 与 N3 词库...';
+      setDeckMsg('正在连接 GitHub / jsDelivr CDN 获取完整词库...');
+
+      try {
+        const [rawN4N5, rawN3] = await Promise.all([
+          fetchWithFallback(GITHUB_URLS.n4n5),
+          fetchWithFallback(GITHUB_URLS.n3)
+        ]);
+
+        const parsedN4N5 = parseDeckArray(rawN4N5, 'n4n5');
+        const parsedN3 = parseDeckArray(rawN3, 'n3');
+
+        if (parsedN4N5.length > 0) {
+          deckN4N5 = parsedN4N5;
+          writeLS(STORAGE.DECK_N4N5, rawN4N5);
+          deckMeta.n4n5Source = '已缓存';
+        }
+        if (parsedN3.length > 0) {
+          deckN3 = parsedN3;
+          writeLS(STORAGE.DECK_N3, rawN3);
+          deckMeta.n3Source = '已缓存';
+        }
+
+        writeLS(STORAGE.META, deckMeta);
+        updateDeckCountsUI();
+        setDeckMsg(`✅ 同步成功！已离线缓存 N4~N5 (${deckN4N5.length}词) 与 N3 (${deckN3.length}词)。`, 'ok');
+
+        if (['n4n5', 'n3', 'n3n5'].includes(currentMode)) {
+          startNewBatch();
+        }
+      } catch (err) {
+        setDeckMsg('❌ 联网拉取失败，请检查网络或直接点击右侧按钮导入本地 JSON 文件。', 'err');
+      } finally {
+        el.syncGithubBtn.disabled = false;
+        el.syncGithubBtn.textContent = '☁️ 一键联网拉取并缓存 N4~N5 / N3 词库';
+      }
+    });
+
+    el.jsonFileInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      let importedN4N5 = 0;
+      let importedN3 = 0;
+
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const json = JSON.parse(text);
+          if (!Array.isArray(json)) continue;
+
+          const fname = file.name.toLowerCase();
+          if (fname.includes('n3') && !fname.includes('n4') && !fname.includes('n5')) {
+            deckN3 = parseDeckArray(json, 'n3');
+            writeLS(STORAGE.DECK_N3, json);
+            deckMeta.n3Source = '本地导入';
+            importedN3 = deckN3.length;
+          } else {
+            deckN4N5 = parseDeckArray(json, 'n4n5');
+            writeLS(STORAGE.DECK_N4N5, json);
+            deckMeta.n4n5Source = '本地导入';
+            importedN4N5 = deckN4N5.length;
+          }
+        } catch (err) {
+          setDeckMsg(`❌ 文件 ${file.name} 解析失败，请确认是有效的 JSON 数组。`, 'err');
+        }
+      }
+
+      writeLS(STORAGE.META, deckMeta);
+      updateDeckCountsUI();
+      el.jsonFileInput.value = '';
+
+      if (importedN4N5 || importedN3) {
+        const parts = [];
+        if (importedN4N5) parts.push(`N4~N5: ${importedN4N5}词`);
+        if (importedN3) parts.push(`N3: ${importedN3}词`);
+        setDeckMsg(`✅ 本地导入并缓存成功（${parts.join(' | ')}）！`, 'ok');
+        if (['n4n5', 'n3', 'n3n5'].includes(currentMode)) {
+          startNewBatch();
+        }
+      }
+    });
+
+    /* ==========================================================================
+       7. 抽题与单组队列管理
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getSourcePool() {
+      if (currentMode === 'hiragana') {
+        return settings.includeDakuon ? [...HIRAGANA_SEION, ...HIRAGANA_DAKUON] : HIRAGANA_SEION;
+      }
+      if (currentMode === 'katakana') {
+        return settings.includeDakuon ? [...KATAKANA_SEION, ...KATAKANA_DAKUON] : KATAKANA_SEION;
+      }
+      if (currentMode === 'mistakes') {
+        return Object.values(mistakes).map(entry => entry.item);
+      }
+
+      let pool = [];
+      if (currentMode === 'n4n5') pool = deckN4N5;
+      else if (currentMode === 'n3') pool = deckN3;
+      else if (currentMode === 'n3n5') pool = [...deckN4N5, ...deckN3];
+
+      if (settings.scriptFilter !== 'all') {
+        pool = pool.filter(item => item.script === settings.scriptFilter);
+      }
+      return pool;
+    }
+
+    function startNewBatch(customQueue = null) {
+      clearTimeout(autoNextTimer);
+      const isWordMode = ['n4n5', 'n3', 'n3n5'].includes(currentMode);
+
+      if (customQueue) {
+        queue = shuffleArray(customQueue);
+      } else {
+        const pool = getSourcePool();
+        const shuffled = shuffleArray(pool);
+        const limit = isWordMode && settings.batchSize > 0 ? settings.batchSize : shuffled.length;
+        queue = shuffled.slice(0, limit);
+      }
+
+      currentIndex = 0;
+      session = { practiced: 0, firstTryCorrect: 0, streak: 0, wrongItems: [] };
+      updateSessionStatsUI();
+
+      if (!queue.length) {
+        currentItem = null;
+        if (currentMode === 'mistakes') {
+          mistakePracticeActive = false;
+          renderMistakesView();
+        } else {
+          el.romajiText.textContent = '当前筛选条件下无题目';
+          el.progressText.textContent = '0 / 0';
+          el.progressFill.style.width = '0%';
+        }
+        return;
+      }
+
+      loadCurrentQuestion();
+    }
+
+    function loadCurrentQuestion() {
+      clearTimeout(autoNextTimer);
+      if (currentIndex >= queue.length) {
+        showSummaryModal();
+        return;
+      }
+
+      currentItem = queue[currentIndex];
+      itemStatus = 'idle';
+      renderPrompt();
+      resetInputArea();
+      updateProgressUI();
+
+      if (settings.autoSpeak) {
+        speakKana(currentItem.primaryKana);
+      }
+    }
+
+    function updateProgressUI() {
+      const total = queue.length || 1;
+      const num = Math.min(currentIndex + 1, total);
+      el.progressText.textContent = `${num} / ${total}`;
+      el.progressFill.style.width = `${Math.round((num / total) * 100)}%`;
+
+      const modeNames = {
+        hiragana: '平假名五十音',
+        katakana: '片假名五十音',
+        n4n5: 'N4~N5 高频词库',
+        n3: 'N3 高频词库',
+        n3n5: 'N3~N5 合并词库',
+        mistakes: '错题本强化'
+      };
+      el.deckNameLabel.textContent = modeNames[currentMode] || '';
+    }
+
+    function renderPrompt() {
+      if (!currentItem) return;
+
+      // 假名类型徽章
+      const scriptClass = currentItem.script === '片假名' ? 'katakana' : (currentItem.script === '混合' ? 'mixed' : 'hiragana');
+      el.scriptBadge.textContent = `请写：${currentItem.script}`;
+      el.scriptBadge.className = `script-badge ${scriptClass}`;
+
+      // 音调与词性
+      const pitchPos = [currentItem.pitch, currentItem.pos].filter(Boolean).join(' ');
+      if (pitchPos && currentItem.category !== 'hiragana' && currentItem.category !== 'katakana') {
+        el.pitchPosBadge.textContent = pitchPos;
+        el.pitchPosBadge.style.display = 'inline-block';
+      } else {
+        el.pitchPosBadge.style.display = 'none';
+      }
+
+      const isKanaOnly = currentItem.category === 'hiragana' || currentItem.category === 'katakana';
+
+      // 汉字提示
+      if (!isKanaOnly && settings.showKanji && currentItem.kanji) {
+        el.kanjiPrompt.textContent = currentItem.kanji;
+        el.kanjiPrompt.style.display = 'block';
+      } else {
+        el.kanjiPrompt.style.display = 'none';
+      }
+
+      // 中文释义
+      if (!isKanaOnly && currentItem.meaning) {
+        el.meaningPrompt.textContent = currentItem.meaning;
+        el.meaningPrompt.style.display = 'block';
+      } else {
+        el.meaningPrompt.style.display = 'none';
+      }
+
+      // 罗马音
+      el.romajiText.textContent = currentItem.romaji;
+      el.romajiText.className = isKanaOnly ? 'romaji-text large' : 'romaji-text';
+      if (settings.showRomaji) {
+        el.romajiText.style.display = 'block';
+        el.peekBtn.style.display = 'none';
+      } else {
+        el.romajiText.style.display = 'none';
+        el.peekBtn.style.display = 'inline-flex';
+      }
+    }
+
+    function resetInputArea() {
+      el.scribbleInput.value = '';
+      el.scribbleInput.classList.remove('state-correct', 'state-wrong');
+      el.feedbackBox.className = 'feedback-box';
+      el.kanjiWarnBanner.classList.remove('show');
+      el.scribbleInput.focus();
+    }
+
+    /* ==========================================================================
+       8. 输入清理、汉字防误判与答案判定
+       ========================================================================== */
+    function normalizeInput(str) {
+      return (str || '')
+        .replace(/[\s\u3000]+/g, '')
+        .replace(/[-－―−]/g, 'ー')
+        .trim();
+    }
+
+    function matchesKanjiForm(cleaned, item) {
+      if (!item || !item.kanji) return false;
+      const kanjiForms = item.kanji.split('/').map(s => s.trim()).filter(Boolean);
+      return kanjiForms.includes(cleaned);
+    }
+
+    function recordMistake(item) {
+      if (mistakes[item.id]) {
+        mistakes[item.id].count += 1;
+      } else {
+        mistakes[item.id] = { item, count: 1 };
+      }
+      writeLS(STORAGE.MISTAKES, mistakes);
+      updateMistakeCounters();
+
+      if (!session.wrongItems.some(x => x.id === item.id)) {
+        session.wrongItems.push(item);
+      }
+    }
+
+    function removeMistake(id) {
+      if (mistakes[id]) {
+        delete mistakes[id];
+        writeLS(STORAGE.MISTAKES, mistakes);
+        updateMistakeCounters();
+      }
+    }
+
+    function updateSessionStatsUI() {
+      el.statStreak.textContent = session.streak;
+      if (session.practiced === 0) {
+        el.statAccuracy.textContent = '--';
+      } else {
+        el.statAccuracy.textContent = `${Math.round((session.firstTryCorrect / session.practiced) * 100)}%`;
+      }
+    }
+
+    function updateMistakeCounters() {
+      const count = Object.keys(mistakes).length;
+      el.statMistakes.textContent = count;
+      el.mistakeTabBadge.textContent = count;
+      el.mistakeTabBadge.style.display = count > 0 ? 'inline-block' : 'none';
+    }
+
+    function handleCorrect(cleanedInput) {
+      if (itemStatus === 'correct') return;
+
+      const wasIdle = itemStatus === 'idle';
+      itemStatus = 'correct';
+      el.kanjiWarnBanner.classList.remove('show');
+
+      if (wasIdle) {
+        session.practiced += 1;
+        session.firstTryCorrect += 1;
+        session.streak += 1;
+        updateSessionStatsUI();
+      }
+
+      if (currentMode === 'mistakes') {
+        removeMistake(currentItem.id);
+      }
+
+      el.scribbleInput.classList.remove('state-wrong');
+      el.scribbleInput.classList.add('state-correct');
+
+      el.feedbackBox.className = 'feedback-box show correct';
+      el.feedbackTitleText.textContent = '✓ 书写正确！';
+      el.feedbackSubText.textContent = '即将自动进入下一题…';
+      el.recognizedValue.textContent = cleanedInput;
+      el.recognizedValue.className = 'compare-value standard';
+      el.standardValue.textContent = currentItem.targets.join(' / ');
+      el.feedbackDetail.textContent = [currentItem.kanji, currentItem.romaji, currentItem.pitch, currentItem.meaning].filter(Boolean).join(' · ');
+
+      el.romajiText.style.display = 'block';
+      el.peekBtn.style.display = 'none';
+
+      clearTimeout(autoNextTimer);
+      autoNextTimer = setTimeout(() => {
+        currentIndex += 1;
+        loadCurrentQuestion();
+      }, 900);
+    }
+
+    function handleWrong(cleanedInput, isSkip = false) {
+      if (!currentItem) return;
+      el.kanjiWarnBanner.classList.remove('show');
+
+      if (itemStatus === 'idle') {
+        session.practiced += 1;
+        session.streak = 0;
+        updateSessionStatsUI();
+      }
+
+      itemStatus = isSkip ? 'skipped' : 'wrong';
+      recordMistake(currentItem);
+
+      el.scribbleInput.classList.remove('state-correct');
+      el.scribbleInput.classList.add('state-wrong');
+
+      el.feedbackBox.className = 'feedback-box show wrong';
+      el.feedbackTitleText.textContent = isSkip ? '已显示标准答案（已记入错题本）' : '✗ 字形有偏差（已记入错题本）';
+      el.feedbackSubText.textContent = '可对比字形后清空重写，或点「下一题」';
+      el.recognizedValue.textContent = cleanedInput || '（未填写）';
+      el.recognizedValue.className = 'compare-value recognized';
+      el.standardValue.textContent = currentItem.targets.join(' / ');
+      el.feedbackDetail.textContent = [currentItem.kanji, currentItem.romaji, currentItem.pitch, currentItem.meaning].filter(Boolean).join(' · ');
+
+      el.romajiText.style.display = 'block';
+      el.peekBtn.style.display = 'none';
+      speakKana(currentItem.primaryKana);
+    }
+
+    function evaluateLiveInput() {
+      if (!currentItem || itemStatus === 'correct') return;
+      const cleaned = normalizeInput(el.scribbleInput.value);
+      if (!cleaned) {
+        el.kanjiWarnBanner.classList.remove('show');
+        return;
+      }
+
+      // 1. 命中任意标准假名答案 -> 立即自动过题
+      if (currentItem.targets.includes(cleaned)) {
+        handleCorrect(cleaned);
+        return;
+      }
+
+      // 2. 随手写自动转换成了对应的汉字 -> 温和提示，不判错
+      if (matchesKanjiForm(cleaned, currentItem)) {
+        el.kanjiWarnText.textContent = `识别成了汉字「${cleaned}」，请直接写假名（或点右侧直接判对）`;
+        el.kanjiWarnBanner.classList.add('show');
+      } else {
+        el.kanjiWarnBanner.classList.remove('show');
+      }
+    }
+
+    function checkAnswerManual() {
+      if (!currentItem) return;
+      const cleaned = normalizeInput(el.scribbleInput.value);
+      if (!cleaned) {
+        el.scribbleInput.focus();
+        return;
+      }
+      if (currentItem.targets.includes(cleaned)) {
+        handleCorrect(cleaned);
+      } else if (matchesKanjiForm(cleaned, currentItem)) {
+        el.kanjiWarnText.textContent = `识别成了汉字「${cleaned}」，请直接写假名（或点右侧直接判对）`;
+        el.kanjiWarnBanner.classList.add('show');
+      } else {
+        handleWrong(cleaned, false);
+      }
+    }
+
+    /* ==========================================================================
+       9. 结算弹窗与错题本视图
+       ========================================================================== */
+    function showSummaryModal() {
+      const total = queue.length;
+      const acc = total > 0 ? Math.round((session.firstTryCorrect / total) * 100) : 0;
+      el.sumTotal.textContent = total;
+      el.sumAcc.textContent = `${acc}%`;
+      el.sumWrong.textContent = session.wrongItems.length;
+      el.modalPracticeWrongBtn.style.display = session.wrongItems.length > 0 ? 'inline-flex' : 'none';
+      el.summaryModal.classList.add('show');
+    }
+
+    function renderMistakesView() {
+      const entries = Object.values(mistakes).sort((a, b) => b.count - a.count);
+      el.mistakesSummary.textContent = `共 ${entries.length} 题`;
+      clearConfirmPending = false;
+      el.clearMistakesBtn.textContent = '清空错题本';
+
+      if (mistakePracticeActive && entries.length > 0) {
+        el.practiceCard.style.display = 'flex';
+        el.progressWrap.style.display = 'flex';
+        el.mistakesPanel.classList.remove('show');
+        return;
+      }
+
+      el.practiceCard.style.display = 'none';
+      el.progressWrap.style.display = 'none';
+      el.mistakesPanel.classList.add('show');
+      el.startMistakePracticeBtn.disabled = entries.length === 0;
+      el.startMistakePracticeBtn.style.opacity = entries.length === 0 ? '0.5' : '1';
+
+      if (entries.length === 0) {
+        el.mistakesList.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:32px;margin-bottom:8px;">✨</div>
+            <div style="font-size:16px;font-weight:700;color:var(--text);">目前没有错题</div>
+            <div style="font-size:13px;margin-top:4px;">答错或跳过的假名和单词会自动收录在这里。</div>
+          </div>
+        `;
+        return;
+      }
+
+      el.mistakesList.innerHTML = entries.map(entry => {
+        const it = entry.item;
+        const extra = [it.kanji, it.romaji, it.meaning].filter(Boolean).join(' · ');
+        return `
+          <div class="mistake-item">
+            <div>
+              <span class="mistake-count">错 ${entry.count} 次</span>
+              <div class="mistake-kana">${it.targets.join(' / ')}</div>
+              <div class="mistake-info">${extra || it.script}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button class="icon-btn" type="button" onclick="speakKana('${it.primaryKana}')">🔊</button>
+              <button class="icon-btn" type="button" onclick="deleteMistakeItem('${it.id.replace(/'/g, "\\'")}')" title="移出错题本">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.deleteMistakeItem = function(id) {
+      removeMistake(id);
+      renderMistakesView();
+    };
+    window.speakKana = speakKana;
+
+    /* ==========================================================================
+       10. 模式切换与设置同步
+       ========================================================================== */
+    function switchMode(mode) {
+      clearTimeout(autoNextTimer);
+      currentMode = mode;
+      mistakePracticeActive = false;
+
+      el.tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+
+      const isKana = mode === 'hiragana' || mode === 'katakana';
+      const isWord = ['n4n5', 'n3', 'n3n5'].includes(mode);
+
+      el.dakuonChip.style.display = isKana ? 'inline-flex' : 'none';
+      el.batchSizeSelect.style.display = isWord ? 'inline-block' : 'none';
+      el.scriptFilterSelect.style.display = isWord ? 'inline-block' : 'none';
+      el.kanjiChip.style.display = (isWord || mode === 'mistakes') ? 'inline-flex' : 'none';
+
+      if (mode === 'mistakes') {
+        renderMistakesView();
+      } else {
+        el.mistakesPanel.classList.remove('show');
+        el.practiceCard.style.display = 'flex';
+        el.progressWrap.style.display = 'flex';
+        startNewBatch();
+      }
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', settings.darkMode ? 'dark' : 'light');
+      el.themeToggleBtn.textContent = settings.darkMode ? '☀️ 浅色' : '🌙 深色';
+    }
+
+    function syncControlsUI() {
+      el.toggleDakuon.checked = settings.includeDakuon;
+      el.batchSizeSelect.value = String(settings.batchSize);
+      el.scriptFilterSelect.value = settings.scriptFilter;
+      el.toggleRomaji.checked = settings.showRomaji;
+      el.toggleKanji.checked = settings.showKanji;
+      el.toggleAutoSpeak.checked = settings.autoSpeak;
+
+      el.speedBtns.forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.speed) === settings.speechRate);
+      });
+      applyTheme();
+    }
+
+    /* ==========================================================================
+       11. 事件绑定
+       ========================================================================== */
+    el.themeToggleBtn.addEventListener('click', () => {
+      settings.darkMode = !settings.darkMode;
+      writeLS(STORAGE.SETTINGS, settings);
+      applyTheme();
+    });
+
+    el.deckDrawerBtn.addEventListener('click', () => el.deckDrawer.classList.toggle('open'));
+    el.closeDrawerBtn.addEventListener('click', () => el.deckDrawer.classList.remove('open'));
+
+    el.tabBtns.forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
+
+    el.toggleDakuon.addEventListener('change', () => {
+      settings.includeDakuon = el.toggleDakuon.checked;
+      writeLS(STORAGE.SETTINGS, settings);
+      if (currentMode === 'hiragana' || currentMode === 'katakana') startNewBatch();
+    });
+
+    el.batchSizeSelect.addEventListener('change', () => {
+      settings.batchSize = parseInt(el.batchSizeSelect.value, 10);
+      writeLS(STORAGE.SETTINGS, settings);
+      startNewBatch();
+    });
+
+    el.scriptFilterSelect.addEventListener('change', () => {
+      settings.scriptFilter = el.scriptFilterSelect.value;
+      writeLS(STORAGE.SETTINGS, settings);
+      startNewBatch();
+    });
+
+    el.reshuffleBtn.addEventListener('click', () => startNewBatch());
+
+    el.toggleRomaji.addEventListener('change', () => {
+      settings.showRomaji = el.toggleRomaji.checked;
+      writeLS(STORAGE.SETTINGS, settings);
+      renderPrompt();
+    });
+
+    el.toggleKanji.addEventListener('change', () => {
+      settings.showKanji = el.toggleKanji.checked;
+      writeLS(STORAGE.SETTINGS, settings);
+      renderPrompt();
+    });
+
+    el.toggleAutoSpeak.addEventListener('change', () => {
+      settings.autoSpeak = el.toggleAutoSpeak.checked;
+      writeLS(STORAGE.SETTINGS, settings);
+    });
+
+    el.speedBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        settings.speechRate = parseFloat(btn.dataset.speed);
+        writeLS(STORAGE.SETTINGS, settings);
+        el.speedBtns.forEach(b => b.classList.toggle('active', b === btn));
+        if (currentItem) speakKana(currentItem.primaryKana);
+      });
+    });
+
+    el.speakBtn.addEventListener('click', () => {
+      if (currentItem) speakKana(currentItem.primaryKana);
+    });
+
+    el.peekBtn.addEventListener('click', () => {
+      el.romajiText.style.display = 'block';
+      el.peekBtn.style.display = 'none';
+    });
+
+    // IME 与 Apple Pencil 随手写事件
+    el.scribbleInput.addEventListener('compositionstart', () => { isComposing = true; });
+    el.scribbleInput.addEventListener('compositionend', () => {
+      isComposing = false;
+      evaluateLiveInput();
+    });
+    el.scribbleInput.addEventListener('input', () => {
+      if (!isComposing) evaluateLiveInput();
+    });
+    el.scribbleInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !isComposing) {
+        e.preventDefault();
+        if (itemStatus === 'correct') {
+          currentIndex += 1;
+          loadCurrentQuestion();
+        } else {
+          checkAnswerManual();
+        }
+      }
+    });
+
+    el.kanjiForcePassBtn.addEventListener('click', () => {
+      if (currentItem) handleCorrect(normalizeInput(el.scribbleInput.value) || currentItem.kanji);
+    });
+
+    el.checkBtn.addEventListener('click', checkAnswerManual);
+    el.clearBtn.addEventListener('click', () => {
+      clearTimeout(autoNextTimer);
+      el.scribbleInput.value = '';
+      el.scribbleInput.classList.remove('state-correct', 'state-wrong');
+      el.kanjiWarnBanner.classList.remove('show');
+      el.scribbleInput.focus();
+    });
+    el.skipBtn.addEventListener('click', () => handleWrong(normalizeInput(el.scribbleInput.value), true));
+    el.nextBtn.addEventListener('click', () => {
+      currentIndex += 1;
+      loadCurrentQuestion();
+    });
+
+    // 错题本按钮
+    el.startMistakePracticeBtn.addEventListener('click', () => {
+      if (Object.keys(mistakes).length === 0) return;
+      mistakePracticeActive = true;
+      el.mistakesPanel.classList.remove('show');
+      el.practiceCard.style.display = 'flex';
+      el.progressWrap.style.display = 'flex';
+      startNewBatch();
+    });
+
+    el.clearMistakesBtn.addEventListener('click', () => {
+      if (Object.keys(mistakes).length === 0) return;
+      if (!clearConfirmPending) {
+        clearConfirmPending = true;
+        el.clearMistakesBtn.textContent = '确定全部清空？再点一次';
+        setTimeout(() => {
+          clearConfirmPending = false;
+          el.clearMistakesBtn.textContent = '清空错题本';
+        }, 3500);
+        return;
+      }
+      mistakes = {};
+      writeLS(STORAGE.MISTAKES, mistakes);
+      updateMistakeCounters();
+      renderMistakesView();
+    });
+
+    // 结算弹窗按钮
+    el.modalRestartBtn.addEventListener('click', () => {
+      el.summaryModal.classList.remove('show');
+      startNewBatch();
+    });
+
+    el.modalPracticeWrongBtn.addEventListener('click', () => {
+      const wrongList = [...session.wrongItems];
+      el.summaryModal.classList.remove('show');
+      startNewBatch(wrongList);
+    });
+
+    el.modalCloseBtn.addEventListener('click', () => {
+      el.summaryModal.classList.remove('show');
+    });
+
+    /* ==========================================================================
+       12. 初始化启动
+       ========================================================================== */
+    syncControlsUI();
+    updateDeckCountsUI();
+    updateMistakeCounters();
+    switchMode('hiragana');
+  </script>
+</body>
+</html>
